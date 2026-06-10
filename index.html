@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapeamento Psicossocial — OrganizeMe</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1F3A;--navy-mid:#152E50;--gold:#C8A84B;--gold-light:#E8CC7A;
+  --white:#FFFFFF;--off-white:#F7F5F0;--gray-100:#F0EDE8;--gray-200:#DDD9D0;
+  --gray-400:#9E9A90;--gray-600:#5C5850;--text:#1A1714;
+  --green:#1A7A56;--green-bg:#EAF5EE;--yellow:#8C6200;--yellow-bg:#FDF3D9;
+  --red:#8B1F1F;--red-bg:#FBE9E9;--red-border:#E8A0A0;
+  --radius:10px;--radius-sm:6px;
+}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:'Barlow',sans-serif;color:var(--text);background:var(--off-white);min-height:100vh}
+.shell{max-width:660px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0 2rem;border-bottom:1px solid var(--gray-200);margin-bottom:2rem}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:600;color:var(--navy);letter-spacing:.04em;text-transform:uppercase}
+.logo span{color:var(--gold)}
+.header-tag{font-size:12px;font-weight:500;color:var(--gray-400);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.headline{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:600;color:var(--navy);line-height:1.15;margin-bottom:.75rem}
+.subhead{font-size:15px;color:var(--gray-600);line-height:1.65;margin-bottom:1.5rem}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:600;color:var(--navy);margin-bottom:.75rem}
+.notice{background:var(--white);border:1px solid var(--gray-200);border-left:3px solid var(--gold);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.notice p{font-size:13px;color:var(--gray-600);line-height:1.7;margin-bottom:.375rem}
+.notice p:last-child{margin-bottom:0}
+.notice strong{color:var(--navy);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--radius-sm);font-family:'Barlow',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.btn-primary{background:var(--navy);color:var(--white)}.btn-primary:hover{background:var(--navy-mid)}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--navy);border-color:var(--gray-200)}.btn-outline:hover{background:var(--gray-100)}
+.btn-success{background:var(--green);color:var(--white)}.btn-success:hover{filter:brightness(1.1)}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.5rem;align-items:center}
+.progress-wrap{margin-bottom:1.75rem}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.progress-label{font-size:12px;font-weight:500;color:var(--gray-600);font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.progress-pct{font-size:12px;color:var(--gray-400)}
+.progress-track{height:3px;background:var(--gray-200);border-radius:2px}
+.progress-fill{height:3px;background:var(--gold);border-radius:2px;transition:width .4s ease}
+.q-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:.875rem}
+.q-num{font-size:11px;font-weight:500;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;font-family:'Barlow Condensed',sans-serif}
+.q-text{font-size:15px;color:var(--navy);line-height:1.55;margin-bottom:1rem}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);cursor:pointer;transition:all .12s;user-select:none}
+.opt:hover{border-color:var(--gray-400);background:var(--gray-100)}
+.opt.sel{background:#EFF4FB;border-color:#8AAFD4}
+.opt.sel .opt-lbl{color:var(--navy);font-weight:500}
+.opt input{accent-color:var(--navy);width:14px;height:14px;flex-shrink:0;pointer-events:none}
+.opt-lbl{font-size:13px;color:var(--gray-600)}
+.field-label{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:6px;display:block}
+.field-hint{font-size:12px;color:var(--gray-400);margin-bottom:6px;display:block}
+input[type=text],input[type=password],select,textarea{width:100%;padding:10px 14px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border .15s;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{border-color:var(--navy)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%239E9A90' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+textarea{resize:vertical;min-height:100px}
+.field-wrap{margin-bottom:1.25rem}
+.field-wrap input,.field-wrap select{max-width:380px}
+.err{font-size:12px;color:var(--red);margin-top:.5rem;display:none;align-items:center;gap:5px}
+.err.show{display:flex}
+.spinner{width:16px;height:16px;border:2px solid var(--gray-200);border-top-color:var(--navy);border-radius:50%;animation:spin .65s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{padding:2.5rem;text-align:center;color:var(--gray-400);font-size:14px}
+.tab-bar{display:flex;gap:0;border-bottom:1px solid var(--gray-200);margin-bottom:1.5rem}
+.tab{padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--gray-400);margin-bottom:-1px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold)}
+.emp-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:.625rem;display:flex;align-items:center;gap:12px}
+.emp-card:hover{border-color:var(--gray-400)}
+.emp-nome{font-size:14px;font-weight:500;color:var(--navy)}
+.emp-cod{font-size:12px;color:var(--gray-400);font-family:monospace;margin-top:2px}
+.badge{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em}
+.badge-on{background:#E8F4EE;color:#1A5C3A}
+.badge-off{background:var(--gray-100);color:var(--gray-400)}
+.add-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.add-card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.875rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.form-grid{grid-template-columns:1fr}}
+.divider{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-400);margin:1rem 0 .625rem;display:flex;align-items:center;gap:8px}
+.divider::after{content:'';flex:1;height:1px;background:var(--gray-200)}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:1.5rem}
+.metric{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.875rem 1rem}
+.metric-lbl{font-size:11px;font-weight:500;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;font-family:'Barlow Condensed',sans-serif}
+.metric-val{font-size:26px;font-weight:600;font-family:'Barlow Condensed',sans-serif;color:var(--navy)}
+.sem-row{display:flex;align-items:center;gap:12px;padding:.75rem 1rem;border:1px solid var(--gray-200);border-radius:var(--radius-sm);margin-bottom:5px;background:var(--white)}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot-g{background:#1A7A56}.dot-y{background:#C8A84B}.dot-r{background:#B83232}
+.sem-name{font-size:13px;font-weight:500;color:var(--navy);flex:1;min-width:0}
+.sem-score{font-size:12px;color:var(--gray-400);white-space:nowrap}
+.tag{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;white-space:nowrap}
+.tag-fav{background:var(--green-bg);color:#1A5C3A}
+.tag-atc{background:var(--yellow-bg);color:var(--yellow)}
+.tag-des{background:var(--red-bg);color:var(--red)}
+.bar-bg{height:4px;background:var(--gray-200);border-radius:2px;overflow:hidden;margin-top:4px}
+.bar-fill{height:4px;border-radius:2px}
+.alert{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.alert-title{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px;margin-bottom:.75rem}
+.alert-item{font-size:13px;color:var(--red);margin-bottom:.5rem}
+.alert-sub{font-size:12px;color:#A05050;margin-top:2px;line-height:1.5}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem;padding:1rem;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius)}
+.filter-bar label{font-size:12px;font-weight:500;color:var(--navy);display:block;margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.filter-bar select{font-size:13px;padding:7px 30px 7px 10px;max-width:100%}
+.filter-col{flex:1;min-width:140px}
+.thanks-wrap{text-align:center;padding:2.5rem 0}
+.thanks-icon{font-size:48px;color:var(--green);margin-bottom:1.25rem}
+.thanks-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:600;color:var(--navy);margin-bottom:.5rem}
+.thanks-sub{font-size:14px;color:var(--gray-600);line-height:1.65;max-width:380px;margin:0 auto 1.5rem}
+@media(max-width:480px){.headline{font-size:26px}.shell{padding:1.25rem 1rem 3rem}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="site-header">
+    <div class="logo">Organize<span>Me</span></div>
+    <div class="header-tag">Mapeamento Psicossocial</div>
+  </header>
+  <div id="app"></div>
+</div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxUpjVnQWJvfCCUTfjC6GGpMVYjwJsKxJB6rk-bLJvfKwuDCdegDel8aeq8WwL7qTH49w/exec';
+
+var DOMAINS=[
+  {id:'d1',name:'Demandas quantitativas',qs:['1A','1B'],max:8},
+  {id:'d2',name:'Ritmo de trabalho',qs:['2A','2B'],max:8},
+  {id:'d3',name:'Demandas emocionais',qs:['3A','3B'],max:8},
+  {id:'d4',name:'Influência no trabalho',qs:['4A','4B'],max:8},
+  {id:'d5',name:'Possibilidade de desenvolvimento',qs:['5A','5B'],max:8},
+  {id:'d6',name:'Significado do trabalho',qs:['6A','6B'],max:8},
+  {id:'d7',name:'Comprometimento',qs:['7A','7B'],max:8},
+  {id:'d8',name:'Previsibilidade / Informação',qs:['8A','8B'],max:8},
+  {id:'d9',name:'Reconhecimento',qs:['9A','9B'],max:8},
+  {id:'d10',name:'Clareza de papéis',qs:['10A','10B'],max:8},
+  {id:'d11',name:'Qualidade da liderança',qs:['11A','11B'],max:8},
+  {id:'d12',name:'Apoio da liderança',qs:['12A','12B'],max:8},
+  {id:'d13',name:'Satisfação com o trabalho',qs:['13'],max:3},
+  {id:'d14',name:'Conflito trabalho–vida pessoal',qs:['14A','14B'],max:6},
+  {id:'d15',name:'Confiança e transparência',qs:['15A','15B'],max:8},
+  {id:'d16',name:'Justiça e respeito',qs:['16A','16B'],max:8},
+  {id:'d17',name:'Saúde geral',qs:['17'],max:4},
+  {id:'d18',name:'Esgotamento (burnout)',qs:['18A','18B'],max:8},
+  {id:'d19',name:'Estresse',qs:['19A','19B'],max:8}
+];
+
+var RISK_IDS=['20','21','22','23'];
+var RISK_LABELS={
+  '20':'Assédio sexual ou atenção sexual não desejada',
+  '21':'Ameaças no ambiente de trabalho',
+  '22':'Violência física no ambiente de trabalho',
+  '23':'Bullying ou humilhação repetida'
+};
+
+var FORM_BLOCKS=[
+  {label:'Demandas e ritmo',section:'Bloco 1 de 7',qs:[
+    {id:'1A',text:'As tarefas do seu trabalho costumam ficar acumuladas ou sem prazo para terminar?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'1B',text:'Você tem tempo suficiente para concluir suas tarefas do dia a dia no trabalho?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[0,1,2,3,4]},
+    {id:'2A',text:'O seu trabalho exige que você trabalhe em ritmo rápido ou com muita pressa?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'2B',text:'Durante a maior parte do dia, o ritmo do seu trabalho é intenso ou agitado?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'3A',text:'Seu trabalho envolve situações que deixam você emocionalmente cansado?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'3B',text:'Faz parte do seu trabalho lidar com dificuldades ou questões pessoais de outras pessoas?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]}
+  ]},
+  {label:'Autonomia e desenvolvimento',section:'Bloco 2 de 7',qs:[
+    {id:'4A',text:'Você consegue participar ou opinar sobre como o seu trabalho é organizado e realizado?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'4B',text:'Você tem alguma possibilidade de ajustar ou negociar a quantidade de tarefas sob sua responsabilidade?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'5A',text:'O seu trabalho permite que você aprenda coisas novas ou desenvolva novas habilidades?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'5B',text:'No seu trabalho, você tem espaço para tomar iniciativas e resolver situações por conta própria?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]}
+  ]},
+  {label:'Sentido e vínculo',section:'Bloco 3 de 7',qs:[
+    {id:'6A',text:'Você sente que o trabalho que realiza tem sentido e vale a pena?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'6B',text:'Você acredita que o que você faz no trabalho faz diferença ou contribui para algo?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'7A',text:'Este local de trabalho é importante na sua vida?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'7B',text:'Você recomendaria este lugar de trabalho para alguém próximo a você?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'8A',text:'Você costuma ser avisado com antecedência sobre mudanças ou novidades importantes que afetam o seu trabalho?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'8B',text:'As informações que você precisa para realizar bem o seu trabalho chegam até você de forma clara?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]}
+  ]},
+  {label:'Reconhecimento e clareza',section:'Bloco 4 de 7',qs:[
+    {id:'9A',text:'Você tem a percepção de que o seu trabalho é valorizado dentro da empresa?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'9B',text:'Você se sente tratado de forma justa no seu ambiente de trabalho?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'10A',text:'As metas e objetivos do seu trabalho são bem definidos e compreensíveis para você?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'10B',text:'Está claro para você o que é esperado das suas atividades no trabalho?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]}
+  ]},
+  {label:'Liderança e relações',section:'Bloco 5 de 7',qs:[
+    {id:'11A',text:'Na sua percepção, a liderança direta demonstra preocupação com o bem-estar da equipe?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'11B',text:'Na sua percepção, o trabalho da equipe é organizado e planejado de forma adequada?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'12A',text:'Com que frequência você se sente à vontade para falar sobre dificuldades do trabalho com sua liderança direta?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'12B',text:'Com que frequência você recebe orientação ou suporte quando precisa no seu trabalho?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]}
+  ]},
+  {label:'Satisfação e equilíbrio',section:'Bloco 6 de 7',qs:[
+    {id:'13',text:'De modo geral, como você se sente em relação ao seu trabalho, considerando tudo?',opts:['Muito satisfeito','Satisfeito','Insatisfeito','Muito insatisfeito'],vals:[3,2,1,0]},
+    {id:'14A',text:'Você sente que o trabalho consome sua energia de um jeito que acaba afetando sua vida fora dele?',opts:['Sim, com certeza','Sim, até certo ponto','Sim, mas muito pouco','Não, realmente não'],vals:[3,2,1,0]},
+    {id:'14B',text:'O trabalho toma tanto tempo que você acaba tendo menos espaço para sua vida pessoal ou familiar?',opts:['Sim, com certeza','Sim, até certo ponto','Sim, mas muito pouco','Não, realmente não'],vals:[3,2,1,0]},
+    {id:'15A',text:'As informações que circulam na empresa chegam até você de forma confiável e transparente?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'15B',text:'Você percebe que há confiança mútua entre as lideranças e os funcionários na realização das tarefas?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'16A',text:'Quando surgem desentendimentos ou conflitos no trabalho, eles costumam ser tratados de forma equilibrada?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]},
+    {id:'16B',text:'As tarefas e responsabilidades são distribuídas de forma equilibrada entre as pessoas da equipe?',opts:['Em grande parte','De certa forma','Às vezes','Pouco','Muito pouco'],vals:[4,3,2,1,0]}
+  ]},
+  {label:'Saúde e bem-estar',section:'Bloco 7 de 7',qs:[
+    {id:'17',text:'De forma geral, como você avalia a sua própria saúde atualmente?',opts:['Excelente','Muito boa','Boa','Razoável','Ruim'],vals:[4,3,2,1,0]},
+    {id:'18A',text:'Com que frequência você se sente fisicamente sem energia ao longo das últimas semanas?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'18B',text:'Com que frequência você se sente emocionalmente sem disposição ou esgotado nas últimas semanas?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'19A',text:'Com que frequência você tem se sentido tenso ou sobrecarregado nas últimas semanas?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]},
+    {id:'19B',text:'Com que frequência você tem se sentido impaciente ou irritado sem motivo claro nas últimas semanas?',opts:['Sempre','Frequentemente','Às vezes','Raramente','Nunca'],vals:[4,3,2,1,0]}
+  ]},
+  {label:'Situações específicas',section:'Situações específicas',riskPage:true,qs:[
+    {id:'20',text:'Nos últimos 12 meses, você vivenciou alguma situação de assédio sexual ou atenção sexual não desejada no ambiente de trabalho?',opts:['Sim, diariamente','Sim, semanalmente','Sim, mensalmente','Sim, poucas vezes','Não'],vals:[4,3,2,1,0]},
+    {id:'21',text:'Nos últimos 12 meses, você presenciou ou sofreu ameaças no seu ambiente de trabalho?',opts:['Sim, diariamente','Sim, semanalmente','Sim, mensalmente','Sim, poucas vezes','Não'],vals:[4,3,2,1,0]},
+    {id:'22',text:'Nos últimos 12 meses, você sofreu ou testemunhou algum episódio de violência física no ambiente de trabalho?',opts:['Sim, diariamente','Sim, semanalmente','Sim, mensalmente','Sim, poucas vezes','Não'],vals:[4,3,2,1,0]},
+    {id:'23',text:'Nos últimos 12 meses, você foi exposto repetidamente a situações humilhantes, constrangedoras ou de exclusão no trabalho — das quais era difícil se defender?',opts:['Sim, diariamente','Sim, semanalmente','Sim, mensalmente','Sim, poucas vezes','Não'],vals:[4,3,2,1,0]}
+  ]}
+];
+
+var S={
+  screen:'home',adminOk:false,
+  empresaId:null,empresaNome:null,empresaSetores:[],empresaUnidades:[],
+  setor:null,unidade:null,
+  answers:{},comment:'',block:0,
+  empresas:[],dashId:null,dashNome:null,
+  dashSetores:[],dashUnidades:[],
+  adminTab:'empresas',
+  filterSetor:'todos',filterUnidade:'todos'
+};
+
+function apiCall(payload){
+  var params=new URLSearchParams({data:JSON.stringify(payload)});
+  return fetch(API+'?'+params).then(function(r){return r.json();}).catch(function(){return {};});
+}
+
+async function sha256(str){
+  var buf=new TextEncoder().encode(str);
+  var hb=await crypto.subtle.digest('SHA-256',buf);
+  return Array.from(new Uint8Array(hb)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+}
+
+function go(s){S.screen=s;window.scrollTo(0,0);render();}
+
+function render(){
+  var app=document.getElementById('app');
+  app.innerHTML='';
+  if(S.screen==='home') renderHome(app);
+  else if(S.screen==='admin_login') renderAdminLogin(app);
+  else if(S.screen==='admin') renderAdmin(app);
+  else if(S.screen==='form_entry') renderFormEntry(app);
+  else if(S.screen==='form_context') renderFormContext(app);
+  else if(S.screen==='form_q') renderFormQ(app);
+  else if(S.screen==='form_comment') renderFormComment(app);
+  else if(S.screen==='form_thanks') renderFormThanks(app);
+  else if(S.screen==='dashboard') renderDashboard(app);
+}
+
+function renderHome(app){
+  app.innerHTML=
+    '<div class="eyebrow">NR-1 · Riscos Psicossociais</div>'+
+    '<div class="headline">Mapeamento do ambiente de trabalho</div>'+
+    '<div class="subhead">Questionário anônimo e voluntário. Suas respostas individuais nunca serão identificadas — apenas os resultados do grupo são apresentados.</div>'+
+    '<div class="notice">'+
+      '<p><strong>Participação voluntária.</strong> Você pode interromper a qualquer momento.</p>'+
+      '<p><strong>Anonimato garantido.</strong> Nenhuma resposta individual é identificada.</p>'+
+      '<p><strong>Finalidade.</strong> Os resultados orientam melhorias no ambiente de trabalho, conforme exigido pela NR-1.</p>'+
+    '</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-primary" onclick="go(\'form_entry\')">Responder questionário</button>'+
+      '<button class="btn btn-outline" onclick="go(\'admin_login\')">Acesso admin</button>'+
+    '</div>';
+}
+
+function renderAdminLogin(app){
+  app.innerHTML=
+    '<div class="eyebrow">Área restrita</div>'+
+    '<div class="headline">Acesso administrativo</div>'+
+    '<div class="subhead">Exclusivo para a consultora OrganizeMe.</div>'+
+    '<div class="field-wrap"><label class="field-label">Senha</label><input type="password" id="adm-pw" placeholder="Digite sua senha" onkeydown="if(event.key===\'Enter\')doLogin()"></div>'+
+    '<div class="err" id="login-err">Senha incorreta.</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-primary" id="login-btn" onclick="doLogin()">Entrar</button>'+
+      '<button class="btn btn-outline" onclick="go(\'home\')">Voltar</button>'+
+    '</div>';
+}
+
+async function doLogin(){
+  var pw=(document.getElementById('adm-pw')||{}).value||'';
+  if(!pw) return;
+  var btn=document.getElementById('login-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Verificando...';
+  var hash=await sha256(pw);
+  var res=await apiCall({action:'verificarSenha',hash:hash});
+  if(res&&res.valido){S.adminOk=true;await loadEmpresas();go('admin');}
+  else{btn.disabled=false;btn.innerHTML='Entrar';var e=document.getElementById('login-err');if(e)e.classList.add('show');}
+}
+
+async function loadEmpresas(){
+  var res=await apiCall({action:'listarEmpresas'});
+  S.empresas=(res&&res.empresas)?res.empresas:[];
+}
+
+function renderAdmin(app){
+  var tab=S.adminTab;
+  app.innerHTML=
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:8px">'+
+      '<div><div class="eyebrow">Painel administrativo</div><div class="headline" style="margin-bottom:0">OrganizeMe</div></div>'+
+      '<button class="btn btn-outline btn-sm" onclick="S.adminOk=false;go(\'home\')">Sair</button>'+
+    '</div>'+
+    '<div class="tab-bar">'+
+      '<div class="tab '+(tab==='empresas'?'active':'')+'" onclick="S.adminTab=\'empresas\';renderAdmin(document.getElementById(\'app\'))">Empresas</div>'+
+      '<div class="tab '+(tab==='resultados'?'active':'')+'" onclick="S.adminTab=\'resultados\';renderAdmin(document.getElementById(\'app\'))">Resultados</div>'+
+    '</div>';
+  if(tab==='empresas') renderAdminEmpresas(app);
+  else renderAdminResultados(app);
+}
+
+function renderAdminEmpresas(app){
+  var html=
+    '<div class="add-card">'+
+      '<div class="add-card-title">Cadastrar nova empresa</div>'+
+      '<div class="field-wrap" style="margin-bottom:.875rem"><label class="field-label">Nome da empresa</label><input type="text" id="nova-emp" placeholder="Ex: Metalúrgica Souza Ltda"></div>'+
+      '<div class="form-grid">'+
+        '<div><label class="field-label">Setores <span class="field-hint" style="display:inline;font-size:11px">(separados por vírgula)</span></label><input type="text" id="nova-setores" placeholder="Ex: RH, Financeiro, Operacional"></div>'+
+        '<div><label class="field-label">Unidades <span class="field-hint" style="display:inline;font-size:11px">(separadas por vírgula)</span></label><input type="text" id="nova-unidades" placeholder="Ex: Matriz, Filial Porto Alegre"></div>'+
+      '</div>'+
+      '<div class="err" id="emp-err">Digite o nome da empresa.</div>'+
+      '<button class="btn btn-gold btn-sm" style="margin-top:.875rem" onclick="criarEmpresa()">Cadastrar empresa</button>'+
+    '</div>'+
+    '<div class="divider">'+S.empresas.length+' empresa(s) cadastrada(s)</div>';
+
+  if(S.empresas.length===0){
+    html+='<div style="padding:1.5rem;text-align:center;color:var(--gray-400);font-size:13px;border:1px solid var(--gray-200);border-radius:var(--radius)">Nenhuma empresa cadastrada ainda.</div>';
+  } else {
+    S.empresas.forEach(function(emp){
+      var setores=emp.setores?emp.setores.split(',').filter(function(s){return s.trim();}).length:0;
+      var unidades=emp.unidades?emp.unidades.split(',').filter(function(s){return s.trim();}).length:0;
+      html+=
+        '<div class="emp-card">'+
+          '<div style="flex:1;min-width:0">'+
+            '<div class="emp-nome">'+emp.nome+'</div>'+
+            '<div style="display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap">'+
+              '<span class="emp-cod">'+emp.codigo+'</span>'+
+              '<span class="'+(emp.ativa?'badge-on':'badge-off')+'">'+(emp.ativa?'Ativa':'Inativa')+'</span>'+
+              (setores>0?'<span style="font-size:11px;color:var(--gray-400)">'+setores+' setor(es)</span>':'')+
+              (unidades>0?'<span style="font-size:11px;color:var(--gray-400)">'+unidades+' unidade(s)</span>':'')+
+            '</div>'+
+          '</div>'+
+          '<div style="display:flex;gap:6px;flex-shrink:0">'+
+            '<button class="btn btn-outline btn-sm" onclick="verResultados(\''+emp.id+'\',\''+emp.nome.replace(/'/g,"\\'")+'\',\''+((emp.setores||'').replace(/'/g,"\\'")+'\',\''+(emp.unidades||'').replace(/'/g,"\\'"))+'\')" >Resultados</button>'+
+            '<button class="btn btn-outline btn-sm" onclick="toggleEmp(\''+emp.id+'\')">'+(emp.ativa?'Desativar':'Ativar')+'</button>'+
+          '</div>'+
+        '</div>';
+    });
+  }
+  app.innerHTML+=html;
+}
+
+function renderAdminResultados(app){
+  var html='';
+  if(S.empresas.length===0){
+    html='<div style="padding:1.5rem;text-align:center;color:var(--gray-400);font-size:13px;border:1px solid var(--gray-200);border-radius:var(--radius)">Cadastre empresas na aba anterior.</div>';
+  } else {
+    html='<p class="subhead" style="margin-bottom:1rem">Selecione uma empresa para ver o painel de resultados.</p>';
+    S.empresas.forEach(function(emp){
+      html+=
+        '<div class="emp-card" style="cursor:pointer" onclick="verResultados(\''+emp.id+'\',\''+emp.nome.replace(/'/g,"\\'")+'\',\''+((emp.setores||'').replace(/'/g,"\\'")+'\',\''+(emp.unidades||'').replace(/'/g,"\\'"))+'\')" >'+
+          '<div style="flex:1"><div class="emp-nome">'+emp.nome+'</div><div class="emp-cod" style="margin-top:2px">código: '+emp.codigo+'</div></div>'+
+          '<span style="color:var(--gray-400);font-size:18px">›</span>'+
+        '</div>';
+    });
+  }
+  app.innerHTML+=html;
+}
+
+async function criarEmpresa(){
+  var nome=(document.getElementById('nova-emp')||{}).value||'';
+  if(!nome.trim()){var e=document.getElementById('emp-err');if(e)e.classList.add('show');return;}
+  var setores=(document.getElementById('nova-setores')||{}).value||'';
+  var unidades=(document.getElementById('nova-unidades')||{}).value||'';
+  var btn=event.target.closest('button');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span>';
+  await apiCall({action:'criarEmpresa',nome:nome.trim(),setores:setores.trim(),unidades:unidades.trim()});
+  await loadEmpresas();
+  go('admin');
+}
+
+async function toggleEmp(id){
+  await apiCall({action:'toggleEmpresa',id:id});
+  await loadEmpresas();
+  renderAdmin(document.getElementById('app'));
+}
+
+function verResultados(id,nome,setores,unidades){
+  S.dashId=id;S.dashNome=nome;
+  S.dashSetores=setores?setores.split(',').map(function(s){return s.trim();}).filter(Boolean):[];
+  S.dashUnidades=unidades?unidades.split(',').map(function(s){return s.trim();}).filter(Boolean):[];
+  S.filterSetor='todos';S.filterUnidade='todos';
+  go('dashboard');
+}
+
+function renderFormEntry(app){
+  app.innerHTML=
+    '<div class="eyebrow">Identificação</div>'+
+    '<div class="headline">Código da empresa</div>'+
+    '<div class="subhead">Digite o código fornecido pela sua empresa para iniciar.</div>'+
+    '<div class="field-wrap"><label class="field-label">Código</label><input type="text" id="cod-inp" placeholder="ex: minhaempresa123" style="text-transform:lowercase;max-width:280px" onkeydown="if(event.key===\'Enter\')validarCod()"></div>'+
+    '<div class="err" id="cod-err">Código não encontrado ou empresa inativa.</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-primary" id="cod-btn" onclick="validarCod()">Continuar</button>'+
+      '<button class="btn btn-outline" onclick="go(\'home\')">Voltar</button>'+
+    '</div>';
+  var params=new URLSearchParams(window.location.search);
+  var cod=params.get('empresa');
+  if(cod){var el=document.getElementById('cod-inp');if(el){el.value=cod;validarCod();}}
+}
+
+async function validarCod(){
+  var cod=(document.getElementById('cod-inp')||{}).value||'';
+  if(!cod.trim()) return;
+  var btn=document.getElementById('cod-btn');
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Verificando...';}
+  var res=await apiCall({action:'validarCodigo',codigo:cod.trim().toLowerCase()});
+  if(res&&res.valido){
+    S.empresaId=res.empresaId;S.empresaNome=res.empresaNome;
+    S.empresaSetores=res.setores?res.setores.split(',').map(function(s){return s.trim();}).filter(Boolean):[];
+    S.empresaUnidades=res.unidades?res.unidades.split(',').map(function(s){return s.trim();}).filter(Boolean):[];
+    S.answers={};S.block=0;S.setor=null;S.unidade=null;
+    go('form_context');
+  } else {
+    if(btn){btn.disabled=false;btn.innerHTML='Continuar';}
+    var err=document.getElementById('cod-err');if(err)err.classList.add('show');
+  }
+}
+
+function renderFormContext(app){
+  var temSetores=S.empresaSetores.length>0;
+  var temUnidades=S.empresaUnidades.length>0;
+
+  if(!temSetores&&!temUnidades){S.setor='Não informado';S.unidade='Não informado';go('form_q');return;}
+
+  var setoresOpts=S.empresaSetores.map(function(s){return '<option value="'+s+'"'+(S.setor===s?' selected':'')+'>'+s+'</option>';}).join('');
+  var unidadesOpts=S.empresaUnidades.map(function(u){return '<option value="'+u+'"'+(S.unidade===u?' selected':'')+'>'+u+'</option>';}).join('');
+
+  var html=
+    '<div class="eyebrow">Antes de começar</div>'+
+    '<div class="headline">Identificação do respondente</div>'+
+    '<div class="subhead">Essas informações são usadas apenas para agrupar os resultados. Nenhuma resposta individual é identificada.</div>';
+
+  if(temSetores){
+    html+=
+      '<div class="field-wrap">'+
+        '<label class="field-label">Seu setor</label>'+
+        '<select id="sel-setor"><option value="">Selecione o setor...</option>'+setoresOpts+'</select>'+
+      '</div>';
+  }
+  if(temUnidades){
+    html+=
+      '<div class="field-wrap">'+
+        '<label class="field-label">Sua unidade</label>'+
+        '<select id="sel-unidade"><option value="">Selecione a unidade...</option>'+unidadesOpts+'</select>'+
+      '</div>';
+  }
+
+  html+=
+    '<div class="err" id="ctx-err">Selecione '+(temSetores&&temUnidades?'setor e unidade':temSetores?'o setor':'a unidade')+' para continuar.</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-outline" onclick="go(\'form_entry\')">Voltar</button>'+
+      '<button class="btn btn-primary" onclick="confirmarContexto('+temSetores+','+temUnidades+')">Iniciar questionário</button>'+
+    '</div>';
+
+  app.innerHTML=html;
+}
+
+function confirmarContexto(temSetores,temUnidades){
+  var ok=true;
+  if(temSetores){
+    var sel=document.getElementById('sel-setor');
+    if(!sel||!sel.value){ok=false;}
+    else S.setor=sel.value;
+  } else {S.setor='Não informado';}
+  if(temUnidades){
+    var elu=document.getElementById('sel-unidade');
+    if(!elu||!elu.value){ok=false;}
+    else S.unidade=elu.value;
+  } else {S.unidade='Não informado';}
+  if(!ok){var err=document.getElementById('ctx-err');if(err)err.classList.add('show');return;}
+  go('form_q');
+}
+
+function renderFormQ(app){
+  var total=FORM_BLOCKS.length;
+  var bloco=FORM_BLOCKS[S.block];
+  var pct=Math.round((S.block/total)*100);
+  var html=
+    '<div class="progress-wrap">'+
+      '<div class="progress-meta"><span class="progress-label">'+bloco.section+'</span><span class="progress-pct">'+pct+'%</span></div>'+
+      '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+    '</div>'+
+    '<div class="section-title">'+bloco.label+'</div>';
+  if(bloco.riskPage){
+    html+='<div class="notice" style="margin-bottom:1.25rem"><p>Este bloco é sobre situações que podem ocorrer no ambiente de trabalho. Suas respostas são completamente anônimas e fundamentais para que melhorias possam acontecer.</p></div>';
+  }
+  bloco.qs.forEach(function(q){
+    var sel=S.answers[q.id];
+    var optsHtml=q.opts.map(function(o,i){
+      var isSel=sel===q.vals[i];
+      return '<label class="opt'+(isSel?' sel':'')+'" onclick="selOpt(\''+q.id+'\','+q.vals[i]+',this.closest(\'.q-wrap\'))">'+
+        '<input type="radio" name="q_'+q.id+'" value="'+q.vals[i]+'"'+(isSel?' checked':'')+'>'+
+        '<span class="opt-lbl">'+o+'</span></label>';
+    }).join('');
+    html+='<div class="q-wrap" id="qb_'+q.id+'"><div class="q-num">Questão '+q.id+'</div><div class="q-text">'+q.text+'</div><div class="opts">'+optsHtml+'</div></div>';
+  });
+  html+='<div class="err" id="pg-err">Responda todas as perguntas para continuar.</div>';
+  html+='<div class="btn-row">'+(S.block>0?'<button class="btn btn-outline" onclick="fBack()">Voltar</button>':'')+
+    '<button class="btn btn-primary" onclick="fNext('+total+')">'+(S.block<total-1?'Continuar':'Próximo')+' ›</button></div>';
+  app.innerHTML=html;
+}
+
+function selOpt(qid,val,block){
+  S.answers[qid]=val;
+  if(block){block.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel');});if(event&&event.currentTarget)event.currentTarget.classList.add('sel');}
+}
+
+function fNext(total){
+  var bloco=FORM_BLOCKS[S.block];
+  var ua=bloco.qs.filter(function(q){return S.answers[q.id]===undefined;});
+  if(ua.length>0){var err=document.getElementById('pg-err');if(err)err.classList.add('show');var el=document.getElementById('qb_'+ua[0].id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(S.block<total-1){S.block++;render();}
+  else go('form_comment');
+}
+
+function fBack(){
+  if(S.block>0){S.block--;render();}
+  else go('form_context');
+}
+
+function renderFormComment(app){
+  app.innerHTML=
+    '<div class="eyebrow">Espaço aberto</div>'+
+    '<div class="headline">Comentários</div>'+
+    '<div class="subhead">Opcional. Registre qualquer situação ou aspecto não abordado nas perguntas anteriores.</div>'+
+    '<textarea id="comment-field" placeholder="Escreva aqui...">'+S.comment+'</textarea>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-outline" onclick="fBack()">Voltar</button>'+
+      '<button class="btn btn-success" id="submit-btn" onclick="submitForm()">Enviar respostas</button>'+
+    '</div>';
+}
+
+async function submitForm(){
+  var cf=document.getElementById('comment-field');
+  S.comment=cf?cf.value:'';
+  var btn=document.getElementById('submit-btn');
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Enviando...';}
+  await apiCall({action:'salvarResposta',empresaId:S.empresaId,empresaNome:S.empresaNome,setor:S.setor,unidade:S.unidade,answers:S.answers,comment:S.comment});
+  go('form_thanks');
+}
+
+function renderFormThanks(app){
+  app.innerHTML=
+    '<div class="thanks-wrap">'+
+      '<div class="thanks-icon">✓</div>'+
+      '<div class="thanks-title">Resposta registrada!</div>'+
+      '<div class="thanks-sub">Obrigado pela participação. Suas respostas foram salvas de forma anônima.</div>'+
+      '<button class="btn btn-outline" onclick="go(\'home\')">Voltar ao início</button>'+
+    '</div>';
+}
+
+function classify(score,d){
+  var id=d.id;
+  if(['d1','d3','d18','d19'].indexOf(id)>-1){if(score<=3)return'fav';if(score===4)return'atc';return'des';}
+  if(id==='d2'){if(score<=3)return'fav';if(score<=5)return'atc';return'des';}
+  if(id==='d6'){if(score>=6)return'fav';if(score===5)return'atc';return'des';}
+  if(id==='d10'||id==='d12'){if(score>=6)return'fav';if(score>=4)return'atc';return'des';}
+  if(id==='d13'){if(score>=2)return'fav';return'atc';}
+  if(id==='d14'){if(score<=2)return'fav';if(score===3)return'atc';return'des';}
+  if(id==='d17'){if(score>=3)return'fav';if(score===2)return'atc';return'des';}
+  return(score>=5?'fav':score===4?'atc':'des');
+}
+
+async function renderDashboard(app){
+  var fromAdmin=S.adminOk;
+  app.innerHTML=
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:8px">'+
+      '<div><div class="eyebrow">Painel de resultados</div><div class="headline" style="margin-bottom:0">'+S.dashNome+'</div></div>'+
+      '<button class="btn btn-outline btn-sm" onclick="go(\''+(fromAdmin?'admin':'home')+'\')">\u2190 Voltar</button>'+
+    '</div>'+
+    '<div class="loading" id="dash-load"><span class="spinner"></span>Carregando dados...</div>';
+
+  var res=await apiCall({action:'buscarRespostas',empresaId:S.dashId});
+  var dl=document.getElementById('dash-load');if(dl)dl.remove();
+  var todasRespostas=(res&&res.respostas)?res.respostas:[];
+
+  if(todasRespostas.length===0){
+    app.innerHTML+='<div style="padding:2rem;text-align:center;color:var(--gray-400);font-size:14px;border:1px solid var(--gray-200);border-radius:var(--radius)">Nenhuma resposta registrada para esta empresa ainda.</div>';
+    return;
+  }
+
+  var temSetores=S.dashSetores.length>0;
+  var temUnidades=S.dashUnidades.length>0;
+
+  if(temSetores||temUnidades){
+    var filterHtml='<div class="filter-bar">';
+    if(temSetores){
+      filterHtml+='<div class="filter-col"><label>Filtrar por setor</label><select id="f-setor" onchange="S.filterSetor=this.value;atualizarDash(todasRespostas)"><option value="todos">Todos os setores</option>'+
+        S.dashSetores.map(function(s){return'<option value="'+s+'">'+s+'</option>';}).join('')+'</select></div>';
+    }
+    if(temUnidades){
+      filterHtml+='<div class="filter-col"><label>Filtrar por unidade</label><select id="f-unidade" onchange="S.filterUnidade=this.value;atualizarDash(todasRespostas)"><option value="todos">Todas as unidades</option>'+
+        S.dashUnidades.map(function(u){return'<option value="'+u+'">'+u+'</option>';}).join('')+'</select></div>';
+    }
+    filterHtml+='</div>';
+    app.innerHTML+=filterHtml;
+  }
+
+  app.innerHTML+='<div id="dash-results"></div>';
+  window.todasRespostas=todasRespostas;
+  atualizarDash(todasRespostas);
+}
+
+function atualizarDash(todasRespostas){
+  var respostas=todasRespostas.filter(function(r){
+    if(S.filterSetor!=='todos'&&r.setor!==S.filterSetor) return false;
+    if(S.filterUnidade!=='todos'&&r.unidade!==S.filterUnidade) return false;
+    return true;
+  });
+
+  var cont=document.getElementById('dash-results');
+  if(!cont) return;
+  cont.innerHTML='';
+
+  if(respostas.length===0){
+    cont.innerHTML='<div style="padding:1.5rem;text-align:center;color:var(--gray-400);font-size:13px;border:1px solid var(--gray-200);border-radius:var(--radius)">Nenhuma resposta encontrada para este filtro.</div>';
+    return;
+  }
+
+  var n=respostas.length;
+  var ds={};
+  DOMAINS.forEach(function(d){
+    var tot=0;
+    respostas.forEach(function(r){d.qs.forEach(function(q){if(r.answers[q]!==undefined)tot+=r.answers[q];});});
+    ds[d.id]=tot/n;
+  });
+  var rc={};
+  RISK_IDS.forEach(function(q){
+    var cnt=0;respostas.forEach(function(r){if(r.answers[q]!==undefined&&r.answers[q]>0)cnt++;});
+    rc[q]=cnt;
+  });
+  var favC=DOMAINS.filter(function(d){return classify(Math.round(ds[d.id]),d)==='fav';}).length;
+  var atcC=DOMAINS.filter(function(d){return classify(Math.round(ds[d.id]),d)==='atc';}).length;
+  var desC=DOMAINS.filter(function(d){return classify(Math.round(ds[d.id]),d)==='des';}).length;
+
+  cont.innerHTML+=
+    '<div class="metric-grid">'+
+      '<div class="metric"><div class="metric-lbl">Participantes</div><div class="metric-val">'+n+'</div></div>'+
+      '<div class="metric"><div class="metric-lbl" style="color:var(--green)">Favorável</div><div class="metric-val" style="color:var(--green)">'+favC+'</div></div>'+
+      '<div class="metric"><div class="metric-lbl" style="color:var(--yellow)">Atenção</div><div class="metric-val" style="color:var(--yellow)">'+atcC+'</div></div>'+
+      '<div class="metric"><div class="metric-lbl" style="color:var(--red)">Desfavorável</div><div class="metric-val" style="color:var(--red)">'+desC+'</div></div>'+
+    '</div>';
+
+  var hasRisk=RISK_IDS.some(function(q){return rc[q]>0;});
+  if(hasRisk){
+    var items='';
+    RISK_IDS.forEach(function(q){if(rc[q]>0)items+='<div class="alert-item"><strong>'+RISK_LABELS[q]+'</strong><div class="alert-sub">'+rc[q]+' respondente(s) indicaram ocorrência — requer investigação e ação imediata.</div></div>';});
+    cont.innerHTML+='<div class="alert"><div class="alert-title">⚠ Situações que exigem ação imediata</div>'+items+'</div>';
+  }
+
+  function buildRow(d,cls){
+    var avg=ds[d.id];var pct=Math.round((avg/d.max)*100);
+    var col=cls==='fav'?'#1A7A56':cls==='atc'?'#C8A84B':'#B83232';
+    var tCls='tag-'+(cls==='fav'?'fav':cls==='atc'?'atc':'des');
+    var tTxt=cls==='fav'?'Favorável':cls==='atc'?'Atenção':'Desfavorável';
+    return'<div class="sem-row"><div class="dot dot-'+(cls==='fav'?'g':cls==='atc'?'y':'r')+'"></div>'+
+      '<div style="flex:1;min-width:0"><div class="sem-name">'+d.name+'</div><div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%;background:'+col+'"></div></div></div>'+
+      '<div style="text-align:right;flex-shrink:0;margin-left:12px"><div class="sem-score">'+avg.toFixed(1)+'/'+d.max+'</div><span class="tag '+tCls+'">'+tTxt+'</span></div></div>';
+  }
+
+  cont.innerHTML+='<div class="section-title" style="margin-top:.5rem">Resultado por domínio</div>';
+  var des=DOMAINS.filter(function(d){return classify(Math.round(ds[d.id]),d)==='des';});
+  var atc=DOMAINS.filter(function(d){return classify(Math.round(ds[d.id]),d)==='atc';});
+  var fav=DOMAINS.filter(function(d){return classify(Math.round(ds[d.id]),d)==='fav';});
+  if(des.length>0){cont.innerHTML+='<div class="divider" style="color:var(--red)">Desfavorável — requer ação</div>';des.forEach(function(d){cont.innerHTML+=buildRow(d,'des');});}
+  if(atc.length>0){cont.innerHTML+='<div class="divider" style="color:var(--yellow)">Atenção — monitorar</div>';atc.forEach(function(d){cont.innerHTML+=buildRow(d,'atc');});}
+  if(fav.length>0){cont.innerHTML+='<div class="divider" style="color:var(--green)">Favorável — manter</div>';fav.forEach(function(d){cont.innerHTML+=buildRow(d,'fav');});}
+}
+
+render();
+</script>
+</body>
+</html>
